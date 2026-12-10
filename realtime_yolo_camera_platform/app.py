@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import os
+import secrets
 import urllib.request
 
 # Torch 與 OpenCV 各自帶一份 OpenMP，Windows 上同時載入會把行程弄崩。
@@ -17,7 +19,7 @@ import cv2
 import numpy as np
 import torch
 from fastapi import FastAPI, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from PIL import Image, ImageDraw, ImageFont
@@ -35,6 +37,33 @@ XIAO_ERROR = "看不到 XIAO 畫面。請確認 USB 已插好，然後再選一�
 app = FastAPI(title="Smartpole vision 智桿視界")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+
+def _private_password() -> str:
+    return os.environ.get("SMARTPOLE_PASSWORD", "").strip()
+
+
+@app.middleware("http")
+async def require_private_password(request: Request, call_next):
+    """深圳連進來時要密碼。沒設定密碼時，本機用法維持原樣。"""
+    password = _private_password()
+    if not password:
+        return await call_next(request)
+    supplied = ""
+    header = request.headers.get("authorization", "")
+    if header.lower().startswith("basic "):
+        try:
+            decoded = base64.b64decode(header.split(" ", 1)[1]).decode("utf-8")
+            supplied = decoded.split(":", 1)[1] if ":" in decoded else ""
+        except (ValueError, UnicodeDecodeError, IndexError):
+            supplied = ""
+    if not secrets.compare_digest(supplied, password):
+        return Response(
+            status_code=401,
+            headers={"WWW-Authenticate": 'Basic realm="Smartpole"'},
+            content="需要密碼",
+        )
+    return await call_next(request)
 
 model = YOLO(str(MODEL_PATH)) if MODEL_PATH.is_file() else None
 DEVICE = 0 if torch.cuda.is_available() else "cpu"
@@ -642,6 +671,22 @@ class CameraHub:
 
 
 camera = CameraHub()
+_drone_lock = threading.Lock()
+TAI_TONG_LAT = 22.417445
+TAI_TONG_LNG = 114.023785
+_drone = {"lat": TAI_TONG_LAT, "lng": TAI_TONG_LNG}
+
+
+def drone_position() -> dict:
+    with _drone_lock:
+        return dict(_drone)
+
+
+def update_drone(lat: float, lng: float) -> dict:
+    with _drone_lock:
+        _drone["lat"] = lat
+        _drone["lng"] = lng
+        return dict(_drone)
 
 
 def class_names() -> list[str]:
@@ -916,6 +961,21 @@ class BoxStabilizer:
 stabilizer = BoxStabilizer()
 
 
+def pole_marks(items: list[dict]) -> list[dict]:
+    marks = []
+    number = 0
+    for item in items:
+        if item["name"] != POLE or not item.get("keep", True):
+            continue
+        number += 1
+        marks.append({
+            "id": number,
+            "danger": bool(item.get("danger")),
+            "caption": item.get("caption") or f"電線桿 #{number}",
+        })
+    return marks
+
+
 def empty_summary() -> dict[str, int]:
     return {
         "poles": 0,
@@ -926,6 +986,9 @@ def empty_summary() -> dict[str, int]:
     }
 
 
+latest_pole_marks: list[dict] = []
+
+
 def set_summary(summary: dict[str, int]) -> None:
     with summary_lock:
         latest_summary.update(summary)
@@ -934,6 +997,17 @@ def set_summary(summary: dict[str, int]) -> None:
 def get_summary() -> dict[str, int]:
     with summary_lock:
         return dict(latest_summary)
+
+
+def set_pole_marks(marks: list[dict]) -> None:
+    global latest_pole_marks
+    with summary_lock:
+        latest_pole_marks = marks
+
+
+def get_pole_marks() -> list[dict]:
+    with summary_lock:
+        return list(latest_pole_marks)
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -1113,6 +1187,7 @@ def annotate(frame: np.ndarray, confidence: float) -> np.ndarray:
         del result
     summary = judge_poles(items)
     set_summary(summary)
+    set_pole_marks(pole_marks(items))
     visible = [item for item in items if item.get("keep")]
     height, width = frame.shape[:2]
     line_width = max(2, round(min(width, height) / 420))
@@ -1173,6 +1248,11 @@ def index(request: Request):
             "model_loaded": model is not None,
         },
     )
+
+
+@app.get("/story")
+def story_map():
+    return RedirectResponse("/static/storymap/index.html")
 
 
 @app.get("/video_feed")
@@ -1246,7 +1326,30 @@ def health():
         "classes": class_names(),
         "confidence": camera.confidence,
         "summary": get_summary(),
+        "pole_marks": get_pole_marks(),
+        "drone": drone_position(),
     }
+
+
+def _parse_coord(value, low: float, high: float) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number < low or number > high:
+        return None
+    return number
+
+
+@app.post("/drone")
+async def set_drone(request: Request):
+    data = await request.json()
+    lat = _parse_coord(data.get("lat"), -90, 90)
+    lng = _parse_coord(data.get("lng"), -180, 180)
+    if lat is None or lng is None:
+        return {"ok": False, "message": "請填有效的緯度和經度。"}
+    position = update_drone(lat, lng)
+    return {"ok": True, "message": "已標上無人機位置。", "drone": position}
 
 
 if __name__ == "__main__":
@@ -1268,4 +1371,4 @@ if __name__ == "__main__":
         where = "GPU" if DEVICE == 0 else "CPU"
         print(f"模型預熱完成，推論裝置：{where}")
     threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:8000")).start()
-    uvicorn.run(app, host="127.0.0.1", port=8000, reload=False)
+    uvicorn.run(app, host="0.0.0.0", port=8000, reload=False)

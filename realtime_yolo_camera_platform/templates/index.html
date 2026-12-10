@@ -4,13 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smartpole vision 智桿視界</title>
-  <link rel="stylesheet" href="/static/style.css?v=5">
+  <link rel="stylesheet" href="/static/style.css?v=22">
+  <link rel="stylesheet" href="/static/pilot_explore.css?v=8">
 </head>
 <body>
   <header class="topbar">
-    <div>
+    <div class="brand-block">
       <p class="eyebrow">Smartpole vision</p>
-      <h1>智桿視界</h1>
+      <div class="brand-title">
+        <h1>智桿視界</h1>
+        <button id="pilot-explore-open" class="pilot-open-btn" type="button">飛手探索版</button>
+        <a class="pilot-open-btn" href="/story">空間故事地圖</a>
+      </div>
     </div>
     <p class="classes" id="class-list">
       {% if classes %}{{ classes | join(" · ") }}{% else %}best.pt{% endif %}
@@ -55,12 +60,130 @@
       </form>
     </section>
 
-    <section class="stage" aria-label="Live camera">
-      <img id="video" alt="YOLO real-time camera detection" hidden>
-      <p class="placeholder" id="placeholder">按「開始攝像頭」</p>
-    </section>
+    <div class="view">
+      <section class="stage" aria-label="Live camera">
+        <img id="video" alt="YOLO real-time camera detection" hidden>
+        <p class="placeholder" id="placeholder">按「開始攝像頭」</p>
+      </section>
+
+      <section class="map-panel" aria-label="無人機位置">
+        <div class="map-head">
+          <h2>無人機位置 · 大棠村</h2>
+          <div class="map-tools">
+            <a id="street-toggle" href="https://www.google.com/maps/@?api=1&map_action=pano&pano=H2Varj2olo6gKyr3EOACpA&viewpoint=22.423366%2C114.032062&heading=270&pitch=5&fov=80" target="_blank" rel="noopener">實景街景</a>
+            <p id="drone-coord">大棠村 22.417445, 114.023785</p>
+          </div>
+        </div>
+        <div class="inspect-bar" aria-label="植被風險巡檢">
+          <div class="inspect-meta">
+            <p><span>巡檢點</span> <strong id="inspect-point">00 / 00</strong></p>
+            <p><span>進度</span> <strong id="inspect-percent">0%</strong></p>
+            <p class="inspect-state"><span>狀態</span> <strong id="inspect-status">待命</strong></p>
+          </div>
+          <div class="inspect-track" id="inspect-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="巡檢進度">
+            <div class="inspect-fill" id="inspect-fill"></div>
+          </div>
+          <div class="inspect-actions">
+            <button id="inspect-start" type="button">開始巡檢</button>
+            <button id="inspect-pause" type="button" disabled>暫停巡檢</button>
+            <button id="inspect-reset" type="button">重置巡檢</button>
+          </div>
+        </div>
+        <div class="map-frame">
+          <button id="street-back" class="street-back" type="button" hidden>返回地圖</button>
+          <iframe id="street-frame" class="street-frame" title="這支電線桿的街景" hidden allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="map-empty" id="map-empty">正在開啟大棠村地圖…</p>
+          <div id="drone-map" role="region" aria-label="Google Maps 大棠村偵測地圖"></div>
+          <div class="veg-layer" id="veg-layer">
+            <ul class="veg-legend" aria-label="植被風險圖例">
+              <li><i class="normal"></i>綠色點 = 真實電線杆</li>
+              <li><i class="noncritical"></i>黃色標籤 = 電塔方位</li>
+              <li><i class="critical"></i>紅色 = critical vegetation</li>
+              <li><i class="noncritical"></i>黃色 = non-critical vegetation</li>
+              <li><i class="normal"></i>綠色 = normal vegetation</li>
+            </ul>
+          </div>
+        </div>
+        <form id="drone-form" class="hint-form">
+          <input id="drone-lat" name="lat" inputmode="decimal" placeholder="緯度 latitude" aria-label="緯度" autocomplete="off" value="22.417445">
+          <input id="drone-lng" name="lng" inputmode="decimal" placeholder="經度 longitude" aria-label="經度" autocomplete="off" value="114.023785">
+          <button id="drone-btn" type="submit">標上 Google 地圖</button>
+          <p class="hint" id="drone-note"></p>
+        </form>
+      </section>
+    </div>
   </main>
 
-  <script src="/static/script.js?v=6" defer></script>
+  <div id="pilot-explore" class="pilot-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pilot-explore-title">
+    <div class="pilot-top">
+      <p>Smartpole vision · 飛手控制</p>
+      <button id="pilot-explore-close" class="pilot-close" type="button">關閉 ×</button>
+    </div>
+    <div class="pilot-body">
+      <aside class="pilot-side">
+        <h2 id="pilot-explore-title">飛手探索版</h2>
+        <p class="pilot-sub">每巡一支電線桿，點亮一塊 Google 地圖</p>
+        <label class="pilot-field" for="pilot-village">
+          <span>村落</span>
+          <select id="pilot-village">
+            <option value="大棠村" selected>大棠村</option>
+            <option value="大圍村">大圍村</option>
+            <option value="石崗村">石崗村</option>
+            <option value="蕉徑村">蕉徑村</option>
+          </select>
+        </label>
+        <dl class="pilot-stats">
+          <div>
+            <dt>任務狀態</dt>
+            <dd id="pilot-status">待命</dd>
+          </div>
+          <div>
+            <dt>探索進度</dt>
+            <dd id="pilot-percent">0%</dd>
+          </div>
+          <div>
+            <dt>電線桿</dt>
+            <dd id="pilot-poles">00 / 133</dd>
+          </div>
+          <div>
+            <dt>危急植被</dt>
+            <dd id="pilot-critical">0</dd>
+          </div>
+          <div>
+            <dt>非危急植被</dt>
+            <dd id="pilot-noncritical">0</dd>
+          </div>
+          <div>
+            <dt>GPS / 無人機位置</dt>
+            <dd id="pilot-gps">尚未定位</dd>
+          </div>
+        </dl>
+        <div class="pilot-track" aria-hidden="true"><span id="pilot-progress"></span></div>
+        <div class="pilot-actions">
+          <button id="pilot-start" type="button">開始探索</button>
+          <button id="pilot-pause" type="button">暫停探索</button>
+          <button id="pilot-reset" type="button">重置探索</button>
+          <button id="pilot-step" type="button">模擬移動 / 測試開圖</button>
+          <button id="pilot-export" type="button">匯出紀錄</button>
+        </div>
+      </aside>
+      <section class="pilot-stage" aria-label="開圖探索地圖">
+        <div class="pilot-board">
+          <div id="pilot-map" class="pilot-map" aria-label="大棠村 Google 地圖，每支電線桿點亮一塊"></div>
+          <p id="pilot-map-empty" class="pilot-map-empty" hidden>這條村尚未載入電線杆</p>
+          <ul class="pilot-legend" aria-label="探索圖例">
+            <li><i class="drone"></i>藍色 · 無人機</li>
+            <li><i class="pole"></i>黑色 · 未探索電線桿</li>
+            <li><i class="done"></i>亮色 · 已探索電線桿</li>
+            <li><i class="critical"></i>紅色 · critical vegetation</li>
+            <li><i class="noncritical"></i>黃色 · non-critical vegetation</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/static/script.js?v=25" defer></script>
+  <script src="/static/pilot_explore.js?v=4" defer></script>
 </body>
 </html>
