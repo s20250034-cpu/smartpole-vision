@@ -25,6 +25,8 @@ from fastapi.templating import Jinja2Templates
 from PIL import Image, ImageDraw, ImageFont
 from ultralytics import YOLO
 
+from sheets_log import record_issue_boxes, refresh_sheet_status
+
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model" / "best.pt"
 TEMPLATES_DIR = BASE_DIR / "templates"
@@ -88,10 +90,10 @@ CLASS_LABEL = {
     CRITICAL: "危急植被",
     NONCRITICAL: "非危急植被",
 }
-# 畫面上的藤蔓照片大約 0.13 就有框。0.70 會把這些框全部拿掉。
-# 鮮豔花田用顏色去掉，不靠把門檻拉高。
-CRITICAL_FLOOR = 0.12
-NONCRITICAL_FLOOR = 0.70
+# 電線桿上的草常常只有 0.13 左右。預測用這個下限，畫面上的電線桿仍跟信心滑桿。
+VEGETATION_FLOOR = 0.12
+CRITICAL_FLOOR = VEGETATION_FLOOR
+NONCRITICAL_FLOOR = VEGETATION_FLOOR
 latest_summary = {
     "poles": 0,
     "dangerous_poles": 0,
@@ -900,6 +902,7 @@ class BoxStabilizer:
 
     def __init__(self) -> None:
         self._tracks: list[dict] = []
+        self._next_id = 1
 
     def reset(self) -> None:
         self._tracks = []
@@ -934,6 +937,7 @@ class BoxStabilizer:
                 continue
             self._tracks.append(
                 {
+                    "id": self._next_id,
                     "name": item["name"],
                     "box": list(item["box"]),
                     "confidence": item["confidence"],
@@ -941,6 +945,7 @@ class BoxStabilizer:
                     "misses": 0,
                 }
             )
+            self._next_id += 1
         self._tracks = [track for track in self._tracks if track["misses"] <= 24]
         stable: list[dict] = []
         for track in self._tracks:
@@ -953,6 +958,8 @@ class BoxStabilizer:
                     "box": list(track["box"]),
                     "danger": False,
                     "caption": "",
+                    "track_id": track.get("id", 0),
+                    "seen": track["seen"],
                 }
             )
         return stable
@@ -1079,11 +1086,24 @@ def judge_poles(items: list[dict]) -> dict[str, int]:
         else:
             title = f"電線桿 #{index}"
         pole["caption"] = f"{title} {pole['confidence']:.2f}"
+        pole["pole_key"] = f"p{pole.get('track_id', index)}"
     for plant in plants:
         label = CLASS_LABEL.get(plant["name"], plant["name"])
         if plant["name"] == CRITICAL and plant["linked"]:
             label = "危急植被 · 危險"
         plant["caption"] = f"{label} {plant['confidence']:.2f}"
+        owner = None
+        for pole in poles:
+            if boxes_overlap(pole["box"], plant["box"]):
+                owner = pole
+                if plant["name"] == CRITICAL:
+                    break
+        if owner is not None:
+            plant["pole_key"] = owner["pole_key"]
+            plant["identity_box"] = list(owner["box"])
+        else:
+            plant["pole_key"] = f"v{plant.get('track_id', 0)}"
+            plant["identity_box"] = list(plant["box"])
     return {
         "poles": len(poles),
         "dangerous_poles": dangerous,
@@ -1150,11 +1170,15 @@ def drop_side_yellow(items: list[dict], width: int, height: int) -> list[dict]:
 
 
 def drop_flower_fields(frame: np.ndarray, items: list[dict]) -> list[dict]:
-    """Drop bright flower photos. Vine on a pole is much less saturated."""
+    """Drop bright flower photos. Grass overlapping a pole stays."""
     height, width = frame.shape[:2]
+    poles = [item for item in items if item["name"] == POLE]
     kept: list[dict] = []
     for item in items:
         if item["name"] != CRITICAL:
+            kept.append(item)
+            continue
+        if any(boxes_overlap(item["box"], pole["box"]) for pole in poles):
             kept.append(item)
             continue
         x1, y1, x2, y2 = [int(value) for value in item["box"]]
@@ -1171,24 +1195,52 @@ def drop_flower_fields(frame: np.ndarray, items: list[dict]) -> list[dict]:
     return kept
 
 
+def keep_pole_vegetation(items: list[dict], pole_show: float) -> list[dict]:
+    """Poles follow the slider. Red and yellow grass stay from 0.12, even when the pole box is faint."""
+    kept: list[dict] = []
+    for item in items:
+        if item["name"] == POLE:
+            if item["confidence"] >= pole_show:
+                kept.append(item)
+            continue
+        if item["name"] in {CRITICAL, NONCRITICAL} and item["confidence"] >= VEGETATION_FLOOR:
+            kept.append(item)
+    return kept
+
+
+def camera_scene(frame: np.ndarray) -> bytes:
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    tiny = cv2.resize(gray, (24, 24), interpolation=cv2.INTER_AREA)
+    return tiny.tobytes()
+
+
 def annotate(frame: np.ndarray, confidence: float) -> np.ndarray:
     assert model is not None
     with predict_lock:
         result = model.predict(
             source=frame,
-            conf=confidence,
+            conf=min(confidence, VEGETATION_FLOOR),
             imgsz=640,
             verbose=False,
             device=DEVICE,
         )[0]
         items = drop_side_yellow(read_detections(result), frame.shape[1], frame.shape[0])
         items = drop_flower_fields(frame, items)
-        items = stabilizer.update(items, start_confidence=confidence)
+        items = keep_pole_vegetation(items, confidence)
+        items = stabilizer.update(items, start_confidence=VEGETATION_FLOOR)
         del result
     summary = judge_poles(items)
     set_summary(summary)
     set_pole_marks(pole_marks(items))
     visible = [item for item in items if item.get("keep")]
+    position = drone_position()
+    record_issue_boxes(
+        visible,
+        camera.label,
+        position["lat"],
+        position["lng"],
+        camera_scene(frame),
+    )
     height, width = frame.shape[:2]
     line_width = max(2, round(min(width, height) / 420))
     canvas = frame.copy()
@@ -1328,6 +1380,7 @@ def health():
         "summary": get_summary(),
         "pole_marks": get_pole_marks(),
         "drone": drone_position(),
+        "sheet": refresh_sheet_status(),
     }
 
 

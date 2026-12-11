@@ -9,6 +9,7 @@ const sourcePc = document.getElementById("source-pc");
 const sourceXiao = document.getElementById("source-xiao");
 const classList = document.getElementById("class-list");
 const xiaoLinkText = document.getElementById("xiao-link");
+const sheetNote = document.getElementById("sheet-note");
 const wifiForm = document.getElementById("xiao-wifi");
 const wifiSsid = document.getElementById("wifi-ssid");
 const wifiPass = document.getElementById("wifi-pass");
@@ -881,6 +882,9 @@ async function refreshHealth() {
     }
     if (data.drone) {
       showDrone(data.drone.lat, data.drone.lng);
+    }
+    if (sheetNote && data.sheet && data.sheet.message) {
+      sheetNote.textContent = data.sheet.message;
     }
     if (data.camera_link) {
       xiaoLinkText.textContent = linkSentence(data.camera_link);

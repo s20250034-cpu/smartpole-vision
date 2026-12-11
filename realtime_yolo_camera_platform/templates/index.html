@@ -46,8 +46,9 @@
         <li><span class="swatch critical"></span>危急植被 critical vegetation · 紅色框</li>
         <li><span class="swatch noncritical"></span>非危急植被 non-critical vegetation · 黃色框</li>
       </ul>
-      <p class="rule">使用 200 圈訓練的 model/best.pt。信心滑桿就是偵測門檻。模型畫出的框會短暫留著，避免分數閃一下就消失。電線桿綠色框，危急植被紅色框，非危急植被黃色框。</p>
+      <p class="rule">使用 200 圈訓練的 model/best.pt。電線桿跟信心滑桿。桿上的草從 0.12 就會畫出來。模型畫出的框會短暫留著，避免分數閃一下就消失。電線桿綠色框，危急植被紅色框，非危急植被黃色框。</p>
       <p class="hint" id="hint">先選電腦鏡頭或 XIAO 鏡頭，再按開始。兩邊都用 model/best.pt 做電線桿和植被偵測。<span id="xiao-link">XIAO 鏡頭：尚未連接。</span></p>
+      <p class="hint" id="sheet-note">試算表：連線檢查中。</p>
       <div class="buttons source-switch xiao-link-switch" role="group" aria-label="XIAO 連線方式">
         <button id="link-usb" class="active" type="button">USB 連接</button>
         <button id="link-wifi" type="button">Wi-Fi 連接</button>
@@ -183,7 +184,7 @@
     </div>
   </div>
 
-  <script src="/static/script.js?v=25" defer></script>
+  <script src="/static/script.js?v=26" defer></script>
   <script src="/static/pilot_explore.js?v=4" defer></script>
 </body>
 </html>
