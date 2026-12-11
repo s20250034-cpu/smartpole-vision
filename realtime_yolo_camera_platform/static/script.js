@@ -168,10 +168,42 @@ const TAI_TONG_POLES = [
 const DANGER_PLACES = [];
 
 const TAI_TONG_TOWERS = [
-  { id: "A", lat: 22.413728, lng: 114.024608, bearing: "南", meters: 422, near: "大棠山道" },
-  { id: "B", lat: 22.414941, lng: 114.027270, bearing: "東南", meters: 454, near: "大棠山道" },
-  { id: "C", lat: 22.413829, lng: 114.019578, bearing: "西南", meters: 590, near: "黃泥墩村路" },
-  { id: "D", lat: 22.417054, lng: 114.030057, bearing: "東", meters: 646, near: "大棠山道以東" },
+  {
+    id: "A",
+    lat: 22.413728,
+    lng: 114.024608,
+    bearing: "南",
+    meters: 422,
+    near: "大棠山道",
+    street: { pano: "18O1EpsriILVhNy9BbpKhA", lat: 22.413635, lng: 114.024788, heading: 310, pitch: 22, fov: 80 },
+  },
+  {
+    id: "B",
+    lat: 22.414941,
+    lng: 114.027270,
+    bearing: "東南",
+    meters: 454,
+    near: "大棠山道",
+    street: { pano: "KmzHvy6VRXiz38g2uDQH6Q", lat: 22.417073, lng: 114.026061, heading: 150, pitch: 11, fov: 35 },
+  },
+  {
+    id: "C",
+    lat: 22.413829,
+    lng: 114.019578,
+    bearing: "西南",
+    meters: 590,
+    near: "黃泥墩村路",
+    street: { pano: "GBboeIG_K0Gn2y81Mspvaw", lat: 22.41334, lng: 114.018706, heading: 64, pitch: 14, fov: 45 },
+  },
+  {
+    id: "D",
+    lat: 22.417054,
+    lng: 114.030057,
+    bearing: "東",
+    meters: 646,
+    near: "大棠山道以東",
+    street: { pano: "KmzHvy6VRXiz38g2uDQH6Q", lat: 22.417073, lng: 114.026061, heading: 93, pitch: 7, fov: 40 },
+  },
 ];
 window.SMARTPOLE_MAP = {
   name: "大棠村",
@@ -379,12 +411,12 @@ function findRoadPano(pole, done) {
 
 let streetToken = 0;
 
-function streetEmbedUrl(pano, lat, lng, heading) {
+function streetEmbedUrl(pano, lat, lng, heading, pitch = 5, fov = 80) {
   return "https://www.google.com/maps/embed?pb="
     + "!4v1710000000000!6m8!1m7"
     + `!1s${pano}`
     + `!2m2!1d${lat}!2d${lng}`
-    + `!3f${heading}!4f5!5f80`;
+    + `!3f${heading}!4f${pitch}!5f${fov}`;
 }
 
 function syncStreetFrame() {
@@ -404,6 +436,29 @@ function hideStreetFrame() {
     view.hidden = true;
     view.removeAttribute("src");
   }
+  syncStreetFrame();
+}
+
+function showTowerStreet(tower) {
+  streetToken += 1;
+  if (poleInfo) {
+    poleInfo.close();
+  }
+  const view = document.getElementById("street-frame");
+  const shot = tower.street;
+  if (!view || !shot) {
+    return;
+  }
+  view.title = `電塔 ${tower.id} 的街景`;
+  view.src = streetEmbedUrl(
+    shot.pano,
+    shot.lat.toFixed(6),
+    shot.lng.toFixed(6),
+    shot.heading,
+    shot.pitch,
+    shot.fov
+  );
+  view.hidden = false;
   syncStreetFrame();
 }
 
@@ -668,16 +723,29 @@ function openTowerInfo(tower) {
   if (!poleInfo || !taiTongMap) {
     return;
   }
+  const linkId = `tower-street-${tower.id}`;
   poleInfo.setContent(
     `<div style="color:#17200a;font-family:Microsoft JhengHei,sans-serif;line-height:1.45">`
     + `<strong>電塔 ${tower.id}</strong><br>`
     + `大棠村村心${tower.bearing}方 ${tower.meters} 米<br>`
     + `${tower.lat.toFixed(6)}, ${tower.lng.toFixed(6)}<br>`
     + `靠近${tower.near}<br>400kV 高壓電塔`
+    + `<br><button type="button" id="${linkId}" style="margin-top:8px;padding:6px 10px;border:0;border-radius:4px;background:#1c8c3a;color:#ffffff;font:inherit;font-weight:700;cursor:pointer">查看這個電塔</button>`
     + `</div>`
   );
   poleInfo.setPosition({ lat: tower.lat, lng: tower.lng });
   poleInfo.open(taiTongMap);
+  google.maps.event.addListenerOnce(poleInfo, "domready", () => {
+    const button = document.getElementById(linkId);
+    if (!button) {
+      return;
+    }
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showTowerStreet(tower);
+    });
+  });
 }
 
 function openPlaceInfo(place) {
