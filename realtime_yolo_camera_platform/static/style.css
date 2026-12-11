@@ -484,6 +484,15 @@ input[type="range"] {
   cursor: pointer;
 }
 
+.pole-map-label.problem {
+  padding: 1px 5px;
+  border: 1px solid #e23d3d;
+  border-radius: 2px;
+  background: #fff;
+  color: #e23d3d;
+  box-shadow: none;
+}
+
 #drone-map {
   position: relative;
   z-index: 1;
@@ -644,6 +653,18 @@ input[type="range"] {
 .veg-legend .normal {
   background: #3dff7a;
   box-shadow: 0 0 8px #3dff7a;
+}
+
+.veg-legend .risk-low {
+  background: #3dff7a;
+}
+
+.veg-legend .risk-medium {
+  background: #ffe14a;
+}
+
+.veg-legend .risk-high {
+  background: #e23d3d;
 }
 
 .veg-marker {

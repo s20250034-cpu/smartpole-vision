@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smartpole vision 智桿視界</title>
-  <link rel="stylesheet" href="/static/style.css?v=22">
+  <link rel="stylesheet" href="/static/style.css?v=24">
   <link rel="stylesheet" href="/static/pilot_explore.css?v=8">
 </head>
 <body>
@@ -97,11 +97,9 @@
           <div id="drone-map" role="region" aria-label="Google Maps 大棠村偵測地圖"></div>
           <div class="veg-layer" id="veg-layer">
             <ul class="veg-legend" aria-label="植被風險圖例">
-              <li><i class="normal"></i>綠色點 = 真實電線杆</li>
-              <li><i class="noncritical"></i>黃色標籤 = 電塔方位</li>
-              <li><i class="critical"></i>紅色 = critical vegetation</li>
-              <li><i class="noncritical"></i>黃色 = non-critical vegetation</li>
-              <li><i class="normal"></i>綠色 = normal vegetation</li>
+              <li><i class="risk-low"></i>綠色 = 正常</li>
+              <li><i class="risk-medium"></i>黃色 = 留意</li>
+              <li><i class="risk-high"></i>紅色 = 有問題</li>
             </ul>
           </div>
         </div>
@@ -184,7 +182,7 @@
     </div>
   </div>
 
-  <script src="/static/script.js?v=26" defer></script>
+  <script src="/static/script.js?v=28" defer></script>
   <script src="/static/pilot_explore.js?v=4" defer></script>
 </body>
 </html>

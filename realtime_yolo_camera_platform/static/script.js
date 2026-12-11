@@ -32,139 +32,139 @@ let pendingDrone = null;
 let currentDrone = { lat: TAI_TONG.lat, lng: TAI_TONG.lng };
 let poleInfo = null;
 const TAI_TONG_POLES = [
-  { id: "001", lat: 22.414006, lng: 114.023914, danger: false, reason: "地政總署 iB1000 電線杆 1810053104" },
-  { id: "002", lat: 22.414256, lng: 114.023847, danger: false, reason: "地政總署 iB1000 電線杆 1810053103" },
-  { id: "003", lat: 22.414444, lng: 114.022410, danger: false, reason: "地政總署 iB1000 電線杆 1104898321" },
-  { id: "004", lat: 22.414679, lng: 114.021420, danger: false, reason: "地政總署 iB1000 電線杆 1104898241" },
-  { id: "005", lat: 22.414801, lng: 114.022726, danger: false, reason: "地政總署 iB1000 電線杆 1104898240" },
-  { id: "006", lat: 22.414812, lng: 114.022215, danger: false, reason: "地政總署 iB1000 電線杆 1104898239" },
-  { id: "007", lat: 22.414924, lng: 114.023285, danger: false, reason: "地政總署 iB1000 電線杆 1104898238" },
-  { id: "008", lat: 22.415121, lng: 114.025873, danger: false, reason: "地政總署 iB1000 電線杆 1104898236" },
-  { id: "009", lat: 22.415290, lng: 114.025810, danger: false, reason: "地政總署 iB1000 電線杆 1104898233" },
-  { id: "010", lat: 22.415407, lng: 114.021874, danger: false, reason: "地政總署 iB1000 電線杆 1810057482" },
-  { id: "011", lat: 22.415460, lng: 114.024375, danger: false, reason: "地政總署 iB1000 電線杆 1104898231" },
-  { id: "012", lat: 22.415533, lng: 114.022601, danger: false, reason: "地政總署 iB1000 電線杆 1104898230" },
-  { id: "013", lat: 22.415558, lng: 114.024692, danger: false, reason: "地政總署 iB1000 電線杆 1109896486" },
-  { id: "014", lat: 22.415621, lng: 114.021852, danger: false, reason: "地政總署 iB1000 電線杆 1104898229" },
-  { id: "015", lat: 22.415725, lng: 114.021298, danger: false, reason: "地政總署 iB1000 電線杆 1104898226" },
-  { id: "016", lat: 22.415740, lng: 114.021994, danger: false, reason: "地政總署 iB1000 電線杆 1104898224" },
-  { id: "017", lat: 22.415747, lng: 114.025477, danger: false, reason: "地政總署 iB1000 電線杆 1810081791" },
-  { id: "018", lat: 22.415800, lng: 114.024660, danger: false, reason: "地政總署 iB1000 電線杆 1104898223" },
-  { id: "019", lat: 22.415808, lng: 114.022094, danger: false, reason: "地政總署 iB1000 電線杆 1810057481" },
-  { id: "020", lat: 22.415811, lng: 114.024645, danger: false, reason: "地政總署 iB1000 電線杆 1104898222" },
-  { id: "021", lat: 22.415840, lng: 114.022087, danger: false, reason: "地政總署 iB1000 電線杆 1104898221" },
-  { id: "022", lat: 22.415859, lng: 114.020676, danger: false, reason: "地政總署 iB1000 電線杆 1104898095" },
-  { id: "023", lat: 22.415905, lng: 114.025600, danger: false, reason: "地政總署 iB1000 電線杆 1810081790" },
-  { id: "024", lat: 22.415942, lng: 114.022301, danger: false, reason: "地政總署 iB1000 電線杆 1810052365" },
-  { id: "025", lat: 22.415975, lng: 114.025506, danger: false, reason: "地政總署 iB1000 電線杆 1104898219" },
-  { id: "026", lat: 22.416006, lng: 114.025197, danger: false, reason: "地政總署 iB1000 電線杆 1810039624" },
-  { id: "027", lat: 22.416016, lng: 114.020376, danger: false, reason: "地政總署 iB1000 電線杆 1104898088" },
-  { id: "028", lat: 22.416149, lng: 114.025291, danger: false, reason: "地政總署 iB1000 電線杆 1810081789" },
-  { id: "029", lat: 22.416221, lng: 114.023803, danger: false, reason: "地政總署 iB1000 電線杆 1109896447" },
-  { id: "030", lat: 22.416302, lng: 114.022397, danger: false, reason: "地政總署 iB1000 電線杆 1104898211" },
-  { id: "031", lat: 22.416303, lng: 114.025043, danger: false, reason: "地政總署 iB1000 電線杆 1104898213" },
-  { id: "032", lat: 22.416324, lng: 114.024332, danger: false, reason: "地政總署 iB1000 電線杆 1104898209" },
-  { id: "033", lat: 22.416335, lng: 114.020779, danger: false, reason: "地政總署 iB1000 電線杆 1104898077" },
-  { id: "034", lat: 22.416359, lng: 114.024191, danger: false, reason: "地政總署 iB1000 電線杆 1104898208" },
-  { id: "035", lat: 22.416396, lng: 114.022514, danger: false, reason: "地政總署 iB1000 電線杆 1104898206" },
-  { id: "036", lat: 22.416397, lng: 114.022496, danger: false, reason: "地政總署 iB1000 電線杆 1104898207" },
-  { id: "037", lat: 22.416425, lng: 114.020460, danger: false, reason: "地政總署 iB1000 電線杆 1104898075" },
-  { id: "038", lat: 22.416455, lng: 114.027351, danger: false, reason: "地政總署 iB1000 電線杆 1104898205" },
-  { id: "039", lat: 22.416477, lng: 114.020825, danger: false, reason: "地政總署 iB1000 電線杆 1104898073" },
-  { id: "040", lat: 22.416566, lng: 114.021481, danger: false, reason: "地政總署 iB1000 電線杆 1104898203" },
-  { id: "041", lat: 22.416578, lng: 114.020676, danger: false, reason: "地政總署 iB1000 電線杆 1104898070" },
-  { id: "042", lat: 22.416589, lng: 114.021177, danger: false, reason: "地政總署 iB1000 電線杆 1104898069" },
-  { id: "043", lat: 22.416604, lng: 114.021496, danger: false, reason: "地政總署 iB1000 電線杆 1810082011" },
-  { id: "044", lat: 22.416698, lng: 114.027021, danger: false, reason: "地政總署 iB1000 電線杆 1104898200" },
-  { id: "045", lat: 22.416705, lng: 114.021993, danger: false, reason: "地政總署 iB1000 電線杆 1109896304" },
-  { id: "046", lat: 22.416729, lng: 114.024499, danger: false, reason: "地政總署 iB1000 電線杆 1104898198" },
-  { id: "047", lat: 22.416789, lng: 114.023863, danger: false, reason: "地政總署 iB1000 電線杆 1104898197" },
-  { id: "048", lat: 22.416853, lng: 114.022642, danger: false, reason: "地政總署 iB1000 電線杆 1109896589" },
-  { id: "049", lat: 22.416859, lng: 114.027467, danger: false, reason: "地政總署 iB1000 電線杆 1810094687" },
-  { id: "050", lat: 22.416908, lng: 114.026798, danger: false, reason: "地政總署 iB1000 電線杆 1109896235" },
-  { id: "051", lat: 22.416959, lng: 114.022595, danger: false, reason: "地政總署 iB1000 電線杆 1810081913" },
-  { id: "052", lat: 22.417039, lng: 114.027391, danger: false, reason: "地政總署 iB1000 電線杆 1810081781" },
-  { id: "053", lat: 22.417053, lng: 114.027260, danger: false, reason: "地政總署 iB1000 電線杆 1810081780" },
-  { id: "054", lat: 22.417096, lng: 114.022723, danger: false, reason: "地政總署 iB1000 電線杆 1810081911" },
-  { id: "055", lat: 22.417123, lng: 114.022559, danger: false, reason: "地政總署 iB1000 電線杆 1810081912" },
-  { id: "056", lat: 22.417161, lng: 114.025537, danger: false, reason: "地政總署 iB1000 電線杆 1810081628" },
-  { id: "057", lat: 22.417169, lng: 114.021809, danger: false, reason: "地政總署 iB1000 電線杆 1109896009" },
-  { id: "058", lat: 22.417171, lng: 114.026887, danger: false, reason: "地政總署 iB1000 電線杆 1810081629" },
-  { id: "059", lat: 22.417370, lng: 114.019990, danger: false, reason: "地政總署 iB1000 電線杆 1910218435" },
-  { id: "060", lat: 22.417390, lng: 114.023569, danger: false, reason: "地政總署 iB1000 電線杆 1109896522" },
-  { id: "061", lat: 22.417541, lng: 114.020275, danger: false, reason: "地政總署 iB1000 電線杆 1104898046" },
-  { id: "062", lat: 22.417542, lng: 114.021910, danger: false, reason: "地政總署 iB1000 電線杆 1104898182" },
-  { id: "063", lat: 22.417629, lng: 114.023348, danger: false, reason: "地政總署 iB1000 電線杆 1104898181" },
-  { id: "064", lat: 22.417633, lng: 114.027217, danger: false, reason: "地政總署 iB1000 電線杆 1104898180" },
-  { id: "065", lat: 22.417656, lng: 114.025937, danger: false, reason: "地政總署 iB1000 電線杆 1810081623" },
-  { id: "066", lat: 22.417737, lng: 114.026641, danger: false, reason: "地政總署 iB1000 電線杆 1109896387" },
-  { id: "067", lat: 22.417755, lng: 114.027016, danger: false, reason: "地政總署 iB1000 電線杆 1109896435" },
-  { id: "068", lat: 22.417828, lng: 114.023188, danger: false, reason: "地政總署 iB1000 電線杆 1810087365" },
-  { id: "069", lat: 22.417835, lng: 114.023468, danger: false, reason: "地政總署 iB1000 電線杆 1104898177" },
-  { id: "070", lat: 22.417840, lng: 114.025954, danger: false, reason: "地政總署 iB1000 電線杆 1810081624" },
-  { id: "071", lat: 22.417890, lng: 114.024819, danger: false, reason: "地政總署 iB1000 電線杆 1104898175" },
-  { id: "072", lat: 22.417908, lng: 114.026180, danger: false, reason: "地政總署 iB1000 電線杆 1104898174" },
-  { id: "073", lat: 22.417915, lng: 114.021008, danger: false, reason: "地政總署 iB1000 電線杆 1104898040" },
-  { id: "074", lat: 22.417993, lng: 114.025168, danger: false, reason: "地政總署 iB1000 電線杆 1104898173" },
-  { id: "075", lat: 22.418006, lng: 114.021787, danger: false, reason: "地政總署 iB1000 電線杆 1104898171" },
-  { id: "076", lat: 22.418070, lng: 114.023697, danger: false, reason: "地政總署 iB1000 電線杆 1104898168" },
-  { id: "077", lat: 22.418202, lng: 114.021813, danger: false, reason: "地政總署 iB1000 電線杆 1104898167" },
-  { id: "078", lat: 22.418269, lng: 114.020965, danger: false, reason: "地政總署 iB1000 電線杆 1104898037" },
-  { id: "079", lat: 22.418314, lng: 114.021484, danger: false, reason: "地政總署 iB1000 電線杆 1104898166" },
-  { id: "080", lat: 22.418349, lng: 114.023763, danger: false, reason: "地政總署 iB1000 電線杆 1104898164" },
-  { id: "081", lat: 22.418350, lng: 114.026750, danger: false, reason: "地政總署 iB1000 電線杆 1104898165" },
-  { id: "082", lat: 22.418392, lng: 114.021225, danger: false, reason: "地政總署 iB1000 電線杆 1104898032" },
-  { id: "083", lat: 22.418433, lng: 114.020679, danger: false, reason: "地政總署 iB1000 電線杆 1104898035" },
-  { id: "084", lat: 22.418492, lng: 114.024616, danger: false, reason: "地政總署 iB1000 電線杆 1104898163" },
-  { id: "085", lat: 22.418492, lng: 114.026379, danger: false, reason: "地政總署 iB1000 電線杆 1109895961" },
-  { id: "086", lat: 22.418503, lng: 114.025114, danger: false, reason: "地政總署 iB1000 電線杆 1104898162" },
-  { id: "087", lat: 22.418512, lng: 114.022318, danger: false, reason: "地政總署 iB1000 電線杆 1104898161" },
-  { id: "088", lat: 22.418615, lng: 114.021130, danger: false, reason: "地政總署 iB1000 電線杆 1109896216" },
-  { id: "089", lat: 22.418635, lng: 114.026686, danger: false, reason: "地政總署 iB1000 電線杆 1104898159" },
-  { id: "090", lat: 22.418672, lng: 114.020369, danger: false, reason: "地政總署 iB1000 電線杆 1104898031" },
-  { id: "091", lat: 22.418706, lng: 114.026332, danger: false, reason: "地政總署 iB1000 電線杆 1104898158" },
-  { id: "092", lat: 22.418747, lng: 114.020841, danger: false, reason: "地政總署 iB1000 電線杆 1104898030" },
-  { id: "093", lat: 22.418747, lng: 114.022143, danger: false, reason: "地政總署 iB1000 電線杆 1104898157" },
-  { id: "094", lat: 22.418783, lng: 114.022030, danger: false, reason: "地政總署 iB1000 電線杆 1104898156" },
-  { id: "095", lat: 22.418786, lng: 114.020774, danger: false, reason: "地政總署 iB1000 電線杆 1104898028" },
-  { id: "096", lat: 22.418862, lng: 114.024109, danger: false, reason: "地政總署 iB1000 電線杆 1104898155" },
-  { id: "097", lat: 22.418936, lng: 114.026010, danger: false, reason: "地政總署 iB1000 電線杆 1104898154" },
-  { id: "098", lat: 22.418972, lng: 114.022754, danger: false, reason: "地政總署 iB1000 電線杆 1104898153" },
-  { id: "099", lat: 22.418974, lng: 114.021005, danger: false, reason: "地政總署 iB1000 電線杆 1104898024" },
-  { id: "100", lat: 22.419007, lng: 114.025873, danger: false, reason: "地政總署 iB1000 電線杆 1810081787" },
-  { id: "101", lat: 22.419110, lng: 114.025762, danger: false, reason: "地政總署 iB1000 電線杆 1104898152" },
-  { id: "102", lat: 22.419131, lng: 114.020717, danger: false, reason: "地政總署 iB1000 電線杆 1104898022" },
-  { id: "103", lat: 22.419241, lng: 114.026610, danger: false, reason: "地政總署 iB1000 電線杆 1810081788" },
-  { id: "104", lat: 22.419297, lng: 114.025335, danger: false, reason: "地政總署 iB1000 電線杆 1104898151" },
-  { id: "105", lat: 22.419400, lng: 114.026452, danger: false, reason: "地政總署 iB1000 電線杆 1104898150" },
-  { id: "106", lat: 22.419431, lng: 114.024783, danger: false, reason: "地政總署 iB1000 電線杆 1104898149" },
-  { id: "107", lat: 22.419451, lng: 114.025017, danger: false, reason: "地政總署 iB1000 電線杆 1104898148" },
-  { id: "108", lat: 22.419462, lng: 114.021312, danger: false, reason: "地政總署 iB1000 電線杆 1104898147" },
-  { id: "109", lat: 22.419476, lng: 114.022277, danger: false, reason: "地政總署 iB1000 電線杆 1104898146" },
-  { id: "110", lat: 22.419478, lng: 114.024406, danger: false, reason: "地政總署 iB1000 電線杆 1109896025" },
-  { id: "111", lat: 22.419481, lng: 114.020609, danger: false, reason: "地政總署 iB1000 電線杆 1104898013" },
-  { id: "112", lat: 22.419527, lng: 114.025100, danger: false, reason: "地政總署 iB1000 電線杆 1104898145" },
-  { id: "113", lat: 22.419632, lng: 114.024030, danger: false, reason: "地政總署 iB1000 電線杆 1104898143" },
-  { id: "114", lat: 22.419654, lng: 114.022460, danger: false, reason: "地政總署 iB1000 電線杆 1104898142" },
-  { id: "115", lat: 22.419683, lng: 114.025554, danger: false, reason: "地政總署 iB1000 電線杆 1104898141" },
-  { id: "116", lat: 22.419738, lng: 114.023786, danger: false, reason: "地政總署 iB1000 電線杆 1104898140" },
-  { id: "117", lat: 22.419786, lng: 114.021914, danger: false, reason: "地政總署 iB1000 電線杆 1104898138" },
-  { id: "118", lat: 22.419847, lng: 114.022304, danger: false, reason: "地政總署 iB1000 電線杆 1104898137" },
-  { id: "119", lat: 22.419871, lng: 114.024940, danger: false, reason: "地政總署 iB1000 電線杆 1104898136" },
-  { id: "120", lat: 22.419878, lng: 114.023418, danger: false, reason: "地政總署 iB1000 電線杆 1104898135" },
-  { id: "121", lat: 22.419906, lng: 114.024636, danger: false, reason: "地政總署 iB1000 電線杆 1104898134" },
-  { id: "122", lat: 22.419923, lng: 114.022724, danger: false, reason: "地政總署 iB1000 電線杆 1104898133" },
-  { id: "123", lat: 22.419973, lng: 114.025006, danger: false, reason: "地政總署 iB1000 電線杆 1104898132" },
-  { id: "124", lat: 22.420003, lng: 114.026377, danger: false, reason: "地政總署 iB1000 電線杆 1104898131" },
-  { id: "125", lat: 22.420048, lng: 114.023112, danger: false, reason: "地政總署 iB1000 電線杆 1104898130" },
-  { id: "126", lat: 22.420056, lng: 114.025038, danger: false, reason: "地政總署 iB1000 電線杆 1104898129" },
-  { id: "127", lat: 22.420153, lng: 114.023792, danger: false, reason: "地政總署 iB1000 電線杆 1810086798" },
-  { id: "128", lat: 22.420376, lng: 114.023646, danger: false, reason: "地政總署 iB1000 電線杆 1104897405" },
-  { id: "129", lat: 22.420434, lng: 114.025429, danger: false, reason: "地政總署 iB1000 電線杆 1104897404" },
-  { id: "130", lat: 22.420508, lng: 114.025142, danger: false, reason: "地政總署 iB1000 電線杆 1104897403" },
-  { id: "131", lat: 22.420631, lng: 114.022197, danger: false, reason: "地政總署 iB1000 電線杆 1104897402" },
-  { id: "132", lat: 22.420634, lng: 114.023827, danger: false, reason: "地政總署 iB1000 電線杆 1104897401" },
-  { id: "133", lat: 22.420842, lng: 114.023915, danger: false, reason: "地政總署 iB1000 電線杆 1104897397" },
+  { id: "001", risk: "medium", lat: 22.414006, lng: 114.023914, danger: false, reason: "地政總署 iB1000 電線杆 1810053104" },
+  { id: "002", risk: "medium", lat: 22.414256, lng: 114.023847, danger: false, reason: "地政總署 iB1000 電線杆 1810053103" },
+  { id: "003", risk: "medium", lat: 22.414444, lng: 114.022410, danger: false, reason: "地政總署 iB1000 電線杆 1104898321" },
+  { id: "004", risk: "low", lat: 22.414679, lng: 114.021420, danger: false, reason: "地政總署 iB1000 電線杆 1104898241" },
+  { id: "005", risk: "medium", lat: 22.414801, lng: 114.022726, danger: false, reason: "地政總署 iB1000 電線杆 1104898240" },
+  { id: "006", risk: "low", lat: 22.414812, lng: 114.022215, danger: false, reason: "地政總署 iB1000 電線杆 1104898239" },
+  { id: "007", risk: "medium", lat: 22.414924, lng: 114.023285, danger: false, reason: "地政總署 iB1000 電線杆 1104898238" },
+  { id: "008", risk: "high", lat: 22.415121, lng: 114.025873, danger: false, reason: "地政總署 iB1000 電線杆 1104898236" },
+  { id: "009", risk: "medium", lat: 22.415290, lng: 114.025810, danger: false, reason: "地政總署 iB1000 電線杆 1104898233" },
+  { id: "010", risk: "low", lat: 22.415407, lng: 114.021874, danger: false, reason: "地政總署 iB1000 電線杆 1810057482" },
+  { id: "011", risk: "medium", lat: 22.415460, lng: 114.024375, danger: false, reason: "地政總署 iB1000 電線杆 1104898231" },
+  { id: "012", risk: "low", lat: 22.415533, lng: 114.022601, danger: false, reason: "地政總署 iB1000 電線杆 1104898230" },
+  { id: "013", risk: "medium", lat: 22.415558, lng: 114.024692, danger: false, reason: "地政總署 iB1000 電線杆 1109896486" },
+  { id: "014", risk: "low", lat: 22.415621, lng: 114.021852, danger: false, reason: "地政總署 iB1000 電線杆 1104898229" },
+  { id: "015", risk: "low", lat: 22.415725, lng: 114.021298, danger: false, reason: "地政總署 iB1000 電線杆 1104898226" },
+  { id: "016", risk: "low", lat: 22.415740, lng: 114.021994, danger: false, reason: "地政總署 iB1000 電線杆 1104898224" },
+  { id: "017", risk: "high", lat: 22.415747, lng: 114.025477, danger: false, reason: "地政總署 iB1000 電線杆 1810081791" },
+  { id: "018", risk: "medium", lat: 22.415800, lng: 114.024660, danger: false, reason: "地政總署 iB1000 電線杆 1104898223" },
+  { id: "019", risk: "low", lat: 22.415808, lng: 114.022094, danger: false, reason: "地政總署 iB1000 電線杆 1810057481" },
+  { id: "020", risk: "medium", lat: 22.415811, lng: 114.024645, danger: false, reason: "地政總署 iB1000 電線杆 1104898222" },
+  { id: "021", risk: "low", lat: 22.415840, lng: 114.022087, danger: false, reason: "地政總署 iB1000 電線杆 1104898221" },
+  { id: "022", risk: "low", lat: 22.415859, lng: 114.020676, danger: false, reason: "地政總署 iB1000 電線杆 1104898095" },
+  { id: "023", risk: "medium", lat: 22.415905, lng: 114.025600, danger: false, reason: "地政總署 iB1000 電線杆 1810081790" },
+  { id: "024", risk: "low", lat: 22.415942, lng: 114.022301, danger: false, reason: "地政總署 iB1000 電線杆 1810052365" },
+  { id: "025", risk: "medium", lat: 22.415975, lng: 114.025506, danger: false, reason: "地政總署 iB1000 電線杆 1104898219" },
+  { id: "026", risk: "medium", lat: 22.416006, lng: 114.025197, danger: false, reason: "地政總署 iB1000 電線杆 1810039624" },
+  { id: "027", risk: "low", lat: 22.416016, lng: 114.020376, danger: false, reason: "地政總署 iB1000 電線杆 1104898088" },
+  { id: "028", risk: "medium", lat: 22.416149, lng: 114.025291, danger: false, reason: "地政總署 iB1000 電線杆 1810081789" },
+  { id: "029", risk: "medium", lat: 22.416221, lng: 114.023803, danger: false, reason: "地政總署 iB1000 電線杆 1109896447" },
+  { id: "030", risk: "low", lat: 22.416302, lng: 114.022397, danger: false, reason: "地政總署 iB1000 電線杆 1104898211" },
+  { id: "031", risk: "medium", lat: 22.416303, lng: 114.025043, danger: false, reason: "地政總署 iB1000 電線杆 1104898213" },
+  { id: "032", risk: "low", lat: 22.416324, lng: 114.024332, danger: false, reason: "地政總署 iB1000 電線杆 1104898209" },
+  { id: "033", risk: "low", lat: 22.416335, lng: 114.020779, danger: false, reason: "地政總署 iB1000 電線杆 1104898077" },
+  { id: "034", risk: "low", lat: 22.416359, lng: 114.024191, danger: false, reason: "地政總署 iB1000 電線杆 1104898208" },
+  { id: "035", risk: "low", lat: 22.416396, lng: 114.022514, danger: false, reason: "地政總署 iB1000 電線杆 1104898206" },
+  { id: "036", risk: "low", lat: 22.416397, lng: 114.022496, danger: false, reason: "地政總署 iB1000 電線杆 1104898207" },
+  { id: "037", risk: "low", lat: 22.416425, lng: 114.020460, danger: false, reason: "地政總署 iB1000 電線杆 1104898075" },
+  { id: "038", risk: "high", lat: 22.416455, lng: 114.027351, danger: false, reason: "地政總署 iB1000 電線杆 1104898205" },
+  { id: "039", risk: "low", lat: 22.416477, lng: 114.020825, danger: false, reason: "地政總署 iB1000 電線杆 1104898073" },
+  { id: "040", risk: "low", lat: 22.416566, lng: 114.021481, danger: false, reason: "地政總署 iB1000 電線杆 1104898203" },
+  { id: "041", risk: "low", lat: 22.416578, lng: 114.020676, danger: false, reason: "地政總署 iB1000 電線杆 1104898070" },
+  { id: "042", risk: "low", lat: 22.416589, lng: 114.021177, danger: false, reason: "地政總署 iB1000 電線杆 1104898069" },
+  { id: "043", risk: "low", lat: 22.416604, lng: 114.021496, danger: false, reason: "地政總署 iB1000 電線杆 1810082011" },
+  { id: "044", risk: "medium", lat: 22.416698, lng: 114.027021, danger: false, reason: "地政總署 iB1000 電線杆 1104898200" },
+  { id: "045", risk: "low", lat: 22.416705, lng: 114.021993, danger: false, reason: "地政總署 iB1000 電線杆 1109896304" },
+  { id: "046", risk: "medium", lat: 22.416729, lng: 114.024499, danger: false, reason: "地政總署 iB1000 電線杆 1104898198" },
+  { id: "047", risk: "low", lat: 22.416789, lng: 114.023863, danger: false, reason: "地政總署 iB1000 電線杆 1104898197" },
+  { id: "048", risk: "low", lat: 22.416853, lng: 114.022642, danger: false, reason: "地政總署 iB1000 電線杆 1109896589" },
+  { id: "049", risk: "medium", lat: 22.416859, lng: 114.027467, danger: false, reason: "地政總署 iB1000 電線杆 1810094687" },
+  { id: "050", risk: "medium", lat: 22.416908, lng: 114.026798, danger: false, reason: "地政總署 iB1000 電線杆 1109896235" },
+  { id: "051", risk: "low", lat: 22.416959, lng: 114.022595, danger: false, reason: "地政總署 iB1000 電線杆 1810081913" },
+  { id: "052", risk: "medium", lat: 22.417039, lng: 114.027391, danger: false, reason: "地政總署 iB1000 電線杆 1810081781" },
+  { id: "053", risk: "medium", lat: 22.417053, lng: 114.027260, danger: false, reason: "地政總署 iB1000 電線杆 1810081780" },
+  { id: "054", risk: "low", lat: 22.417096, lng: 114.022723, danger: false, reason: "地政總署 iB1000 電線杆 1810081911" },
+  { id: "055", risk: "low", lat: 22.417123, lng: 114.022559, danger: false, reason: "地政總署 iB1000 電線杆 1810081912" },
+  { id: "056", risk: "medium", lat: 22.417161, lng: 114.025537, danger: false, reason: "地政總署 iB1000 電線杆 1810081628" },
+  { id: "057", risk: "low", lat: 22.417169, lng: 114.021809, danger: false, reason: "地政總署 iB1000 電線杆 1109896009" },
+  { id: "058", risk: "medium", lat: 22.417171, lng: 114.026887, danger: false, reason: "地政總署 iB1000 電線杆 1810081629" },
+  { id: "059", risk: "low", lat: 22.417370, lng: 114.019990, danger: false, reason: "地政總署 iB1000 電線杆 1910218435" },
+  { id: "060", risk: "low", lat: 22.417390, lng: 114.023569, danger: false, reason: "地政總署 iB1000 電線杆 1109896522" },
+  { id: "061", risk: "low", lat: 22.417541, lng: 114.020275, danger: false, reason: "地政總署 iB1000 電線杆 1104898046" },
+  { id: "062", risk: "low", lat: 22.417542, lng: 114.021910, danger: false, reason: "地政總署 iB1000 電線杆 1104898182" },
+  { id: "063", risk: "low", lat: 22.417629, lng: 114.023348, danger: false, reason: "地政總署 iB1000 電線杆 1104898181" },
+  { id: "064", risk: "medium", lat: 22.417633, lng: 114.027217, danger: false, reason: "地政總署 iB1000 電線杆 1104898180" },
+  { id: "065", risk: "high", lat: 22.417656, lng: 114.025937, danger: false, reason: "地政總署 iB1000 電線杆 1810081623" },
+  { id: "066", risk: "high", lat: 22.417737, lng: 114.026641, danger: false, reason: "地政總署 iB1000 電線杆 1109896387" },
+  { id: "067", risk: "medium", lat: 22.417755, lng: 114.027016, danger: false, reason: "地政總署 iB1000 電線杆 1109896435" },
+  { id: "068", risk: "low", lat: 22.417828, lng: 114.023188, danger: false, reason: "地政總署 iB1000 電線杆 1810087365" },
+  { id: "069", risk: "low", lat: 22.417835, lng: 114.023468, danger: false, reason: "地政總署 iB1000 電線杆 1104898177" },
+  { id: "070", risk: "high", lat: 22.417840, lng: 114.025954, danger: false, reason: "地政總署 iB1000 電線杆 1810081624" },
+  { id: "071", risk: "low", lat: 22.417890, lng: 114.024819, danger: false, reason: "地政總署 iB1000 電線杆 1104898175" },
+  { id: "072", risk: "medium", lat: 22.417908, lng: 114.026180, danger: false, reason: "地政總署 iB1000 電線杆 1104898174" },
+  { id: "073", risk: "low", lat: 22.417915, lng: 114.021008, danger: false, reason: "地政總署 iB1000 電線杆 1104898040" },
+  { id: "074", risk: "medium", lat: 22.417993, lng: 114.025168, danger: false, reason: "地政總署 iB1000 電線杆 1104898173" },
+  { id: "075", risk: "low", lat: 22.418006, lng: 114.021787, danger: false, reason: "地政總署 iB1000 電線杆 1104898171" },
+  { id: "076", risk: "low", lat: 22.418070, lng: 114.023697, danger: false, reason: "地政總署 iB1000 電線杆 1104898168" },
+  { id: "077", risk: "low", lat: 22.418202, lng: 114.021813, danger: false, reason: "地政總署 iB1000 電線杆 1104898167" },
+  { id: "078", risk: "low", lat: 22.418269, lng: 114.020965, danger: false, reason: "地政總署 iB1000 電線杆 1104898037" },
+  { id: "079", risk: "low", lat: 22.418314, lng: 114.021484, danger: false, reason: "地政總署 iB1000 電線杆 1104898166" },
+  { id: "080", risk: "low", lat: 22.418349, lng: 114.023763, danger: false, reason: "地政總署 iB1000 電線杆 1104898164" },
+  { id: "081", risk: "medium", lat: 22.418350, lng: 114.026750, danger: false, reason: "地政總署 iB1000 電線杆 1104898165" },
+  { id: "082", risk: "low", lat: 22.418392, lng: 114.021225, danger: false, reason: "地政總署 iB1000 電線杆 1104898032" },
+  { id: "083", risk: "low", lat: 22.418433, lng: 114.020679, danger: false, reason: "地政總署 iB1000 電線杆 1104898035" },
+  { id: "084", risk: "low", lat: 22.418492, lng: 114.024616, danger: false, reason: "地政總署 iB1000 電線杆 1104898163" },
+  { id: "085", risk: "medium", lat: 22.418492, lng: 114.026379, danger: false, reason: "地政總署 iB1000 電線杆 1109895961" },
+  { id: "086", risk: "low", lat: 22.418503, lng: 114.025114, danger: false, reason: "地政總署 iB1000 電線杆 1104898162" },
+  { id: "087", risk: "low", lat: 22.418512, lng: 114.022318, danger: false, reason: "地政總署 iB1000 電線杆 1104898161" },
+  { id: "088", risk: "low", lat: 22.418615, lng: 114.021130, danger: false, reason: "地政總署 iB1000 電線杆 1109896216" },
+  { id: "089", risk: "medium", lat: 22.418635, lng: 114.026686, danger: false, reason: "地政總署 iB1000 電線杆 1104898159" },
+  { id: "090", risk: "low", lat: 22.418672, lng: 114.020369, danger: false, reason: "地政總署 iB1000 電線杆 1104898031" },
+  { id: "091", risk: "medium", lat: 22.418706, lng: 114.026332, danger: false, reason: "地政總署 iB1000 電線杆 1104898158" },
+  { id: "092", risk: "low", lat: 22.418747, lng: 114.020841, danger: false, reason: "地政總署 iB1000 電線杆 1104898030" },
+  { id: "093", risk: "low", lat: 22.418747, lng: 114.022143, danger: false, reason: "地政總署 iB1000 電線杆 1104898157" },
+  { id: "094", risk: "low", lat: 22.418783, lng: 114.022030, danger: false, reason: "地政總署 iB1000 電線杆 1104898156" },
+  { id: "095", risk: "low", lat: 22.418786, lng: 114.020774, danger: false, reason: "地政總署 iB1000 電線杆 1104898028" },
+  { id: "096", risk: "low", lat: 22.418862, lng: 114.024109, danger: false, reason: "地政總署 iB1000 電線杆 1104898155" },
+  { id: "097", risk: "low", lat: 22.418936, lng: 114.026010, danger: false, reason: "地政總署 iB1000 電線杆 1104898154" },
+  { id: "098", risk: "low", lat: 22.418972, lng: 114.022754, danger: false, reason: "地政總署 iB1000 電線杆 1104898153" },
+  { id: "099", risk: "low", lat: 22.418974, lng: 114.021005, danger: false, reason: "地政總署 iB1000 電線杆 1104898024" },
+  { id: "100", risk: "low", lat: 22.419007, lng: 114.025873, danger: false, reason: "地政總署 iB1000 電線杆 1810081787" },
+  { id: "101", risk: "low", lat: 22.419110, lng: 114.025762, danger: false, reason: "地政總署 iB1000 電線杆 1104898152" },
+  { id: "102", risk: "low", lat: 22.419131, lng: 114.020717, danger: false, reason: "地政總署 iB1000 電線杆 1104898022" },
+  { id: "103", risk: "high", lat: 22.419241, lng: 114.026610, danger: false, reason: "地政總署 iB1000 電線杆 1810081788" },
+  { id: "104", risk: "low", lat: 22.419297, lng: 114.025335, danger: false, reason: "地政總署 iB1000 電線杆 1104898151" },
+  { id: "105", risk: "high", lat: 22.419400, lng: 114.026452, danger: false, reason: "地政總署 iB1000 電線杆 1104898150" },
+  { id: "106", risk: "low", lat: 22.419431, lng: 114.024783, danger: false, reason: "地政總署 iB1000 電線杆 1104898149" },
+  { id: "107", risk: "low", lat: 22.419451, lng: 114.025017, danger: false, reason: "地政總署 iB1000 電線杆 1104898148" },
+  { id: "108", risk: "low", lat: 22.419462, lng: 114.021312, danger: false, reason: "地政總署 iB1000 電線杆 1104898147" },
+  { id: "109", risk: "low", lat: 22.419476, lng: 114.022277, danger: false, reason: "地政總署 iB1000 電線杆 1104898146" },
+  { id: "110", risk: "low", lat: 22.419478, lng: 114.024406, danger: false, reason: "地政總署 iB1000 電線杆 1109896025" },
+  { id: "111", risk: "low", lat: 22.419481, lng: 114.020609, danger: false, reason: "地政總署 iB1000 電線杆 1104898013" },
+  { id: "112", risk: "low", lat: 22.419527, lng: 114.025100, danger: false, reason: "地政總署 iB1000 電線杆 1104898145" },
+  { id: "113", risk: "low", lat: 22.419632, lng: 114.024030, danger: false, reason: "地政總署 iB1000 電線杆 1104898143" },
+  { id: "114", risk: "low", lat: 22.419654, lng: 114.022460, danger: false, reason: "地政總署 iB1000 電線杆 1104898142" },
+  { id: "115", risk: "low", lat: 22.419683, lng: 114.025554, danger: false, reason: "地政總署 iB1000 電線杆 1104898141" },
+  { id: "116", risk: "low", lat: 22.419738, lng: 114.023786, danger: false, reason: "地政總署 iB1000 電線杆 1104898140" },
+  { id: "117", risk: "low", lat: 22.419786, lng: 114.021914, danger: false, reason: "地政總署 iB1000 電線杆 1104898138" },
+  { id: "118", risk: "low", lat: 22.419847, lng: 114.022304, danger: false, reason: "地政總署 iB1000 電線杆 1104898137" },
+  { id: "119", risk: "low", lat: 22.419871, lng: 114.024940, danger: false, reason: "地政總署 iB1000 電線杆 1104898136" },
+  { id: "120", risk: "low", lat: 22.419878, lng: 114.023418, danger: false, reason: "地政總署 iB1000 電線杆 1104898135" },
+  { id: "121", risk: "low", lat: 22.419906, lng: 114.024636, danger: false, reason: "地政總署 iB1000 電線杆 1104898134" },
+  { id: "122", risk: "low", lat: 22.419923, lng: 114.022724, danger: false, reason: "地政總署 iB1000 電線杆 1104898133" },
+  { id: "123", risk: "low", lat: 22.419973, lng: 114.025006, danger: false, reason: "地政總署 iB1000 電線杆 1104898132" },
+  { id: "124", risk: "medium", lat: 22.420003, lng: 114.026377, danger: false, reason: "地政總署 iB1000 電線杆 1104898131" },
+  { id: "125", risk: "low", lat: 22.420048, lng: 114.023112, danger: false, reason: "地政總署 iB1000 電線杆 1104898130" },
+  { id: "126", risk: "low", lat: 22.420056, lng: 114.025038, danger: false, reason: "地政總署 iB1000 電線杆 1104898129" },
+  { id: "127", risk: "low", lat: 22.420153, lng: 114.023792, danger: false, reason: "地政總署 iB1000 電線杆 1810086798" },
+  { id: "128", risk: "low", lat: 22.420376, lng: 114.023646, danger: false, reason: "地政總署 iB1000 電線杆 1104897405" },
+  { id: "129", risk: "low", lat: 22.420434, lng: 114.025429, danger: false, reason: "地政總署 iB1000 電線杆 1104897404" },
+  { id: "130", risk: "low", lat: 22.420508, lng: 114.025142, danger: false, reason: "地政總署 iB1000 電線杆 1104897403" },
+  { id: "131", risk: "low", lat: 22.420631, lng: 114.022197, danger: false, reason: "地政總署 iB1000 電線杆 1104897402" },
+  { id: "132", risk: "low", lat: 22.420634, lng: 114.023827, danger: false, reason: "地政總署 iB1000 電線杆 1104897401" },
+  { id: "133", risk: "low", lat: 22.420842, lng: 114.023915, danger: false, reason: "地政總署 iB1000 電線杆 1104897397" },
 ];
 const DANGER_PLACES = [];
 
@@ -324,11 +324,39 @@ function droneIcon() {
   };
 }
 
+const POLE_RISK_COLOR = { low: "#3dff7a", medium: "#ffe14a", high: "#e23d3d" };
+
+function poleTitle(pole) {
+  if (pole.liveCaption) {
+    return pole.liveCaption;
+  }
+  if (pole.risk === "high") {
+    return `有問題 ${pole.id}`;
+  }
+  if (pole.risk === "medium") {
+    return `留意 ${pole.id}`;
+  }
+  return `電線桿 ${pole.id}`;
+}
+
 function poleIcon(danger) {
   return {
     path: google.maps.SymbolPath.CIRCLE,
     scale: danger ? 9 : 7,
     fillColor: danger ? "#ff2d2d" : "#3dff7a",
+    fillOpacity: 1,
+    strokeColor: "#ffffff",
+    strokeWeight: 2,
+  };
+}
+
+function poleRiskIcon(pole) {
+  const risk = pole.risk || "low";
+  const live = Boolean(pole.live || pole.danger);
+  return {
+    path: google.maps.SymbolPath.CIRCLE,
+    scale: risk === "high" || live ? 9 : risk === "medium" ? 8 : 7,
+    fillColor: live ? "#ff2d2d" : (POLE_RISK_COLOR[risk] || POLE_RISK_COLOR.low),
     fillOpacity: 1,
     strokeColor: "#ffffff",
     strokeWeight: 2,
@@ -492,8 +520,7 @@ function openPoleInfo(pole) {
   if (!poleInfo || !taiTongMap) {
     return;
   }
-  const danger = pole.danger || pole.live;
-  const title = pole.liveCaption || (danger ? `危險電線桿 ${pole.id}` : `電線桿 ${pole.id}`);
+  const title = poleTitle(pole);
   const linkId = `pole-street-${pole.id}`;
   poleInfo.setContent(
     `<div style="color:#17200a;font-family:Microsoft JhengHei,sans-serif;line-height:1.45">`
@@ -528,7 +555,7 @@ function placeTaiTongPoles() {
     onAdd() {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "pole-map-label";
+      button.className = this.labelClass();
       button.textContent = this.caption();
       button.addEventListener("click", (event) => {
         event.stopPropagation();
@@ -539,7 +566,13 @@ function placeTaiTongPoles() {
     }
 
     caption() {
-      return this.pole.liveCaption || `危險電線桿 ${this.pole.id}`;
+      return poleTitle(this.pole);
+    }
+
+    labelClass() {
+      return this.pole.risk === "high" && !this.pole.live
+        ? "pole-map-label problem"
+        : "pole-map-label";
     }
 
     draw() {
@@ -552,6 +585,7 @@ function placeTaiTongPoles() {
       }
       this.div.style.left = `${point.x}px`;
       this.div.style.top = `${point.y}px`;
+      this.div.className = this.labelClass();
       this.div.textContent = this.caption();
       this.div.title = `${this.caption()} · ${this.pole.reason}`;
     }
@@ -570,13 +604,13 @@ function placeTaiTongPoles() {
     pole.marker = new google.maps.Marker({
       position: { lat: pole.lat, lng: pole.lng },
       map: taiTongMap,
-      icon: poleIcon(pole.danger),
-      title: pole.danger ? `危險電線桿 ${pole.id}` : `電線桿 ${pole.id}`,
-      zIndex: pole.danger ? 5 : 2,
+      icon: poleRiskIcon(pole),
+      title: poleTitle(pole),
+      zIndex: pole.risk === "high" ? 5 : 2,
     });
     pole.marker.addListener("click", () => openPoleInfo(pole));
     pole.tagClass = PoleTag;
-    if (pole.danger) {
+    if (pole.risk === "high") {
       pole.tag = new PoleTag(pole);
       pole.tag.setMap(taiTongMap);
     }
@@ -767,14 +801,14 @@ function syncPoleLabels() {
     if (!pole.marker) {
       return;
     }
-    const danger = Boolean(pole.danger || pole.live);
-    pole.marker.setIcon(poleIcon(danger));
-    pole.marker.setZIndex(danger ? 5 : 2);
-    pole.marker.setTitle(pole.liveCaption || (danger ? `危險電線桿 ${pole.id}` : `電線桿 ${pole.id}`));
-    if (danger && !pole.tag && pole.tagClass) {
+    const marked = Boolean(pole.danger || pole.live || pole.risk === "high");
+    pole.marker.setIcon(poleRiskIcon(pole));
+    pole.marker.setZIndex(pole.risk === "high" || pole.live ? 5 : 2);
+    pole.marker.setTitle(poleTitle(pole));
+    if (marked && !pole.tag && pole.tagClass) {
       pole.tag = new pole.tagClass(pole);
       pole.tag.setMap(taiTongMap);
-    } else if (!danger && pole.tag) {
+    } else if (!marked && pole.tag) {
       pole.tag.setMap(null);
       pole.tag = null;
     } else if (pole.tag) {
